@@ -1,21 +1,13 @@
-import { isNonEmptyString } from '@sniptt/guards';
-import { useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AppPath } from 'twenty-shared/types';
-import { isDefined } from 'twenty-shared/utils';
+import { useCallback, useContext } from 'react';
+import { assertIsDefinedOrThrow } from 'twenty-shared/utils';
 
-import { inboxRecordRouteObjectNamesSelector } from '@/ai-chat/states/selectors/inboxRecordRouteObjectNamesSelector';
-import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { useNavigateApp } from '~/hooks/useNavigateApp';
+import { useInboxPath } from '@/ai-chat/hooks/useInboxPath';
+import { AppNavigatorContext } from '@/app/contexts/AppNavigatorContext';
 import { getCurrentHistoryEntryState } from '~/utils/getCurrentHistoryEntryState';
 
 export const useNavigateToInboxThread = () => {
-  const navigate = useNavigateApp();
-  const inboxRecordRouteObjectNames = useAtomStateValue(
-    inboxRecordRouteObjectNamesSelector,
-  );
-  const [searchParams] = useSearchParams();
-  const viewId = searchParams.get('viewId');
+  const appNavigator = useContext(AppNavigatorContext);
+  const { getInboxThreadPath } = useInboxPath();
 
   const navigateToInboxThread = useCallback(
     ({
@@ -25,41 +17,20 @@ export const useNavigateToInboxThread = () => {
       threadId: string | null;
       replace?: boolean;
     }) => {
-      const options = { replace, state: getCurrentHistoryEntryState() };
+      assertIsDefinedOrThrow(appNavigator);
 
-      if (!isDefined(inboxRecordRouteObjectNames)) {
-        // oxlint-disable-next-line twenty/no-navigate-prefer-link
-        navigate(AppPath.AiChatInbox, { threadId }, undefined, options);
+      const inboxThreadPath = getInboxThreadPath(threadId);
+      const state = getCurrentHistoryEntryState();
 
-        return;
-      }
-
-      const queryParams = isNonEmptyString(viewId) ? { viewId } : undefined;
-
-      if (!isNonEmptyString(threadId)) {
-        // oxlint-disable-next-line twenty/no-navigate-prefer-link
-        navigate(
-          AppPath.RecordIndexPage,
-          { objectNamePlural: inboxRecordRouteObjectNames.namePlural },
-          queryParams,
-          options,
-        );
+      if (replace) {
+        appNavigator.replace(inboxThreadPath, state);
 
         return;
       }
 
-      // oxlint-disable-next-line twenty/no-navigate-prefer-link
-      navigate(
-        AppPath.RecordShowPage,
-        {
-          objectNameSingular: inboxRecordRouteObjectNames.nameSingular,
-          objectRecordId: threadId,
-        },
-        queryParams,
-        options,
-      );
+      appNavigator.push(inboxThreadPath, state);
     },
-    [inboxRecordRouteObjectNames, navigate, viewId],
+    [appNavigator, getInboxThreadPath],
   );
 
   return { navigateToInboxThread };

@@ -18,9 +18,19 @@ describe('getInboxPath', () => {
       getInboxPath({
         threadId: THREAD_ID,
         inboxRecordRouteObjectNames: INBOX_RECORD_ROUTE_OBJECT_NAMES,
-        queryParams: { viewId: 'view-id' },
+        viewId: 'view-id',
       }),
     ).toBe(`/object/agentChatThread/${THREAD_ID}?viewId=view-id`);
+  });
+
+  it('leaves the view out of the inbox route', () => {
+    expect(
+      getInboxPath({
+        threadId: THREAD_ID,
+        inboxRecordRouteObjectNames: null,
+        viewId: 'view-id',
+      }),
+    ).toBe(`/inbox/${THREAD_ID}`);
   });
 
   it('builds the thread record index route when no thread is open', () => {

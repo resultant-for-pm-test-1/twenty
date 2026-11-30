@@ -7,15 +7,17 @@ import { type InboxRecordRouteObjectNames } from '@/ai-chat/types/InboxRecordRou
 export const getInboxPath = ({
   threadId,
   inboxRecordRouteObjectNames,
-  queryParams,
+  viewId,
 }: {
   threadId: string | null;
   inboxRecordRouteObjectNames: InboxRecordRouteObjectNames | null;
-  queryParams?: Record<string, string>;
+  viewId?: string | null;
 }) => {
   if (!isDefined(inboxRecordRouteObjectNames)) {
-    return getAppPath(AppPath.AiChatInbox, { threadId }, queryParams);
+    return getAppPath(AppPath.AiChatInbox, { threadId });
   }
+
+  const queryParams = isNonEmptyString(viewId) ? { viewId } : undefined;
 
   if (!isNonEmptyString(threadId)) {
     return getAppPath(
