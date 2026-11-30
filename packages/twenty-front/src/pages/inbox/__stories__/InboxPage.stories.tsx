@@ -761,8 +761,8 @@ export const ThreadRecordRouteWithInboxViews: Story = {
     );
 
     await canvas.findByRole(
-      'button',
-      { name: 'Chat details' },
+      'region',
+      { name: 'Conversation' },
       routeChangeOptions,
     );
     await expect(
