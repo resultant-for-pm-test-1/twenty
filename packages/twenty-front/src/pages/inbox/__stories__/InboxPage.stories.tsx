@@ -201,7 +201,7 @@ const InboxRouteDecorator: Decorator = (Story, { parameters }) => (
         <MemoryRouterAppNavigatorProvider>
           <StyledInboxStory>
             <InboxRouteNavigation />
-            {parameters.hasInboxRecordRoutes === true && (
+            {parameters.hasInboxRecordRoutes && (
               <WorkspaceRouteObjectsContext.Provider
                 value={INBOX_STORY_RECORD_ROUTE_OBJECTS}
               >
@@ -724,13 +724,16 @@ export const ThreadRecordRouteWithInboxViews: Story = {
     setTestViewsInMetadataStore(jotaiStore, [INBOX_STORY_VIEW]);
     jotaiStore.set(
       currentWorkspaceMemberState.atom,
-      (currentWorkspaceMember) =>
-        isDefined(currentWorkspaceMember)
-          ? {
-              ...currentWorkspaceMember,
-              openRecordIn: OpenRecordIn.RECORD_PAGE,
-            }
-          : currentWorkspaceMember,
+      (currentWorkspaceMember) => {
+        if (!isDefined(currentWorkspaceMember)) {
+          return currentWorkspaceMember;
+        }
+
+        return {
+          ...currentWorkspaceMember,
+          openRecordIn: OpenRecordIn.RECORD_PAGE,
+        };
+      },
     );
 
     await waitFor(
