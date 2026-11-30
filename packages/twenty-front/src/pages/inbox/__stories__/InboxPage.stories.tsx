@@ -61,6 +61,7 @@ import { MAIN_CONTEXT_STORE_INSTANCE_ID } from '@/context-store/constants/MainCo
 import { ContextStoreComponentInstanceContext } from '@/context-store/states/contexts/ContextStoreComponentInstanceContext';
 import { objectMetadataItemsSelector } from '@/object-metadata/states/objectMetadataItemsSelector';
 import { getRecordConnectionFromRecords } from '@/object-record/cache/utils/getRecordConnectionFromRecords';
+import { type RecordGqlConnection } from '@/object-record/graphql/types/RecordGqlConnection';
 import { recordStoreFamilyState } from '@/object-record/record-store/states/recordStoreFamilyState';
 import { useOpenAskAiPageInSidePanel } from '@/side-panel/hooks/useOpenAskAiPageInSidePanel';
 import { isSidePanelOpenedState } from '@/side-panel/states/isSidePanelOpenedState';
@@ -362,7 +363,7 @@ const meta = {
           }),
         ),
         graphql.query<
-          Record<string, unknown>,
+          { agentChatThreads: RecordGqlConnection },
           { orderBy?: RecordGqlOperationOrderBy }
         >('FindManyAgentChatThreads', ({ variables }) => {
           const objectMetadataItems = jotaiStore.get(
