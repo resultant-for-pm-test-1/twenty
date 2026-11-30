@@ -1,5 +1,4 @@
 import { useLocation } from 'react-router-dom';
-import { STANDARD_OBJECTS } from 'twenty-shared/metadata';
 import { isDefined } from 'twenty-shared/utils';
 
 import { inboxRecordRouteObjectNamesSelector } from '@/ai-chat/states/selectors/inboxRecordRouteObjectNamesSelector';
@@ -49,11 +48,7 @@ export const useInboxChannelIdOnScreen = () => {
     isInboxOnScreen,
     channelIdOnScreen: getInboxViewChannelId({
       view,
-      channelIdFieldMetadataId: aiChatThreadObjectMetadataItem?.fields.find(
-        (field) =>
-          field.universalIdentifier ===
-          STANDARD_OBJECTS.agentChatThread.fields.channelId.universalIdentifier,
-      )?.id,
+      inboxThreadFields: aiChatThreadObjectMetadataItem?.fields ?? [],
     }),
   };
 };
