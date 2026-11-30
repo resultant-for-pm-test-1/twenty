@@ -12,10 +12,10 @@ export const NewAiChatCommand = () => {
   const inboxRecordRouteObjectNames = useAtomStateValue(
     inboxRecordRouteObjectNamesSelector,
   );
-  const shouldOpenInFullPage = isAiModePath(
-    pathname,
-    inboxRecordRouteObjectNames,
-  );
+  const shouldOpenInFullPage = isAiModePath({
+    pathname: pathname,
+    inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+  });
   const { closeSidePanelMenu } = useSidePanelMenu();
   const { switchToNewAiChat } = useSwitchToNewAiChatInInboxChannel({
     shouldOpenInFullPage,

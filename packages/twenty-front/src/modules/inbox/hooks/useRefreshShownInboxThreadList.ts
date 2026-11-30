@@ -27,10 +27,12 @@ export const useRefreshShownInboxThreadList = () => {
 
     if (
       !isRecentThreadListLoaded ||
-      !isInboxPath(
-        pathname,
-        store.get(inboxRecordRouteObjectNamesSelector.atom),
-      )
+      !isInboxPath({
+        pathname: pathname,
+        inboxRecordRouteObjectNames: store.get(
+          inboxRecordRouteObjectNamesSelector.atom,
+        ),
+      })
     ) {
       return;
     }

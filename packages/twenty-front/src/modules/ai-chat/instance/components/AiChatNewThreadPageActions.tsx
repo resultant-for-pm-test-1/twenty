@@ -33,7 +33,10 @@ export const AiChatNewThreadPageActions = () => {
       </IconButton>
       <AiChatCloseButton
         destinationPath={
-          isInboxPath(pathname, inboxRecordRouteObjectNames)
+          isInboxPath({
+            pathname: pathname,
+            inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+          })
             ? getInboxThreadPath(null)
             : undefined
         }

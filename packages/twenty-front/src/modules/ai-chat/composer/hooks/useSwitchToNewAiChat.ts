@@ -23,10 +23,12 @@ export const useSwitchToNewAiChat = ({
     const newAiChatThreadId = store.get(newAiChatThreadIdState.atom);
     const isShownInPage =
       shouldOpenInFullPage ||
-      isAiModePath(
-        window.location.pathname,
-        store.get(inboxRecordRouteObjectNamesSelector.atom),
-      );
+      isAiModePath({
+        pathname: window.location.pathname,
+        inboxRecordRouteObjectNames: store.get(
+          inboxRecordRouteObjectNamesSelector.atom,
+        ),
+      });
 
     store.set(
       aiChatComposerNewThreadRecipientsFamilyState.atomFamily(

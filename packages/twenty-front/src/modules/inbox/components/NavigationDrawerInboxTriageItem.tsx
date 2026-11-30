@@ -58,8 +58,10 @@ export const NavigationDrawerInboxTriageItem = ({
         isUnread={isUnread}
         Icon={INBOX_THREAD_PRESET_FILTER_ICONS[presetFilter]}
         active={
-          isInboxPath(location.pathname, inboxRecordRouteObjectNames) &&
-          isCurrentFilter
+          isInboxPath({
+            pathname: location.pathname,
+            inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+          }) && isCurrentFilter
         }
         onClick={() => openInboxPresetFilter(presetFilter)}
         triggerEvent="CLICK"

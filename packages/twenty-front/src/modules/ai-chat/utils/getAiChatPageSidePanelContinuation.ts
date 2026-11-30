@@ -38,7 +38,10 @@ export const getAiChatPageSidePanelContinuation = ({
     !isDefined(threadId) ||
     isMobile ||
     isAiChatPath(location.pathname) ||
-    isInboxPath(location.pathname, inboxRecordRouteObjectNames) ||
+    isInboxPath({
+      pathname: location.pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    }) ||
     isAiChatHandoffSkipped(location.state)
   ) {
     return { type: 'none' };

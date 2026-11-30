@@ -18,4 +18,7 @@ export const isSidebarCustomizationAllowedOnPage = ({
 }) =>
   activeNavigationDrawerTab === NAVIGATION_DRAWER_TABS.NAVIGATION_MENU &&
   (isLayoutCustomizationAllowedOnCurrentPage ||
-    isAiModePath(pathname, inboxRecordRouteObjectNames));
+    isAiModePath({
+      pathname: pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    }));

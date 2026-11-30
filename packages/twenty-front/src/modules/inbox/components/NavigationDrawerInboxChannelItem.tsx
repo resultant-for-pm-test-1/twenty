@@ -150,7 +150,10 @@ export const NavigationDrawerInboxChannelItem = ({
         icon={icon}
         channelView={inboxSelectedChannelView}
         isActive={
-          isInboxPath(location.pathname, inboxRecordRouteObjectNames) &&
+          isInboxPath({
+            pathname: location.pathname,
+            inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+          }) &&
           !isInboxShowingDirectMessage &&
           inboxSelectedChannelView?.channelId === channel.id
         }

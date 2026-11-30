@@ -21,10 +21,12 @@ export const useOpenAiChatThread = () => {
     shouldOpenInFullPage?: boolean;
     resetNavigationStack?: boolean;
   }) => {
-    const isOnAiModePage = isAiModePath(
-      window.location.pathname,
-      store.get(inboxRecordRouteObjectNamesSelector.atom),
-    );
+    const isOnAiModePage = isAiModePath({
+      pathname: window.location.pathname,
+      inboxRecordRouteObjectNames: store.get(
+        inboxRecordRouteObjectNamesSelector.atom,
+      ),
+    });
 
     if (!isOnAiModePage && !shouldOpenInFullPage) {
       openAskAiPage({ threadId, resetNavigationStack });

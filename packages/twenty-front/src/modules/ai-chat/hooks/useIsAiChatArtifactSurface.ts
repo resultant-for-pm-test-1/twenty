@@ -15,7 +15,9 @@ export const useIsAiChatArtifactSurface = () => {
   );
 
   return (
-    isAiModePath(pathname, inboxRecordRouteObjectNames) &&
-    !isWorkspaceSetupChatActive
+    isAiModePath({
+      pathname: pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    }) && !isWorkspaceSetupChatActive
   );
 };

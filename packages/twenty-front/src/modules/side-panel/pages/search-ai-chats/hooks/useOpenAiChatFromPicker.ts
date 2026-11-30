@@ -73,10 +73,12 @@ export const useOpenAiChatFromPicker = () => {
       handleThreadClick(thread);
 
       if (
-        isAiModePath(
-          pathname,
-          store.get(inboxRecordRouteObjectNamesSelector.atom),
-        )
+        isAiModePath({
+          pathname: pathname,
+          inboxRecordRouteObjectNames: store.get(
+            inboxRecordRouteObjectNamesSelector.atom,
+          ),
+        })
       ) {
         void closeSidePanelMenu();
       }

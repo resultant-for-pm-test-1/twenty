@@ -13,7 +13,10 @@ export const useIsLayoutCustomizationAllowedOnCurrentPage = () => {
   );
 
   return (
-    !isAiModePath(pathname, inboxRecordRouteObjectNames) &&
+    !isAiModePath({
+      pathname: pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    }) &&
     !isSettingsPath(pathname) &&
     !isCoreAgentPath(pathname)
   );

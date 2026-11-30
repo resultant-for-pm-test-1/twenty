@@ -35,7 +35,10 @@ export const useActiveNavigationDrawerTab = (): NavigationDrawerActiveTab => {
   }
 
   if (
-    isAiModePath(pathname, inboxRecordRouteObjectNames) ||
+    isAiModePath({
+      pathname: pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    }) ||
     navigationDrawerActiveTab === NAVIGATION_DRAWER_TABS.AI_CHAT_HISTORY
   ) {
     return NAVIGATION_DRAWER_TABS.AI_CHAT_HISTORY;

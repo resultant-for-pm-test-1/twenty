@@ -22,7 +22,13 @@ export const InboxNewThreadListToggle = () => {
   const isSplitView = inboxLayout === INBOX_LAYOUT.SPLIT_VIEW;
   const LayoutIcon = INBOX_LAYOUT_OPTIONS[inboxLayout].Icon;
 
-  if (isMobile || !isInboxPath(pathname, inboxRecordRouteObjectNames)) {
+  if (
+    isMobile ||
+    !isInboxPath({
+      pathname: pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    })
+  ) {
     return null;
   }
 

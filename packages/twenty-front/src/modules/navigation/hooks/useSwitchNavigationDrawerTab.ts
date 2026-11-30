@@ -44,10 +44,10 @@ export const useSwitchNavigationDrawerTab = () => {
   const activeNavigationDrawerTab = useActiveNavigationDrawerTab();
   const isSettingsDrawer = useIsSettingsDrawer();
   const isSettingsPage = useIsSettingsPage();
-  const isAiModePage = isAiModePath(
-    location.pathname,
-    inboxRecordRouteObjectNames,
-  );
+  const isAiModePage = isAiModePath({
+    pathname: location.pathname,
+    inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+  });
 
   const navigationMemorizedUrl = useAtomStateValue(navigationMemorizedUrlState);
   const navigationDrawerExpandedMemorized = useAtomStateValue(

@@ -152,7 +152,10 @@ export const useMobileNavigationBarItems = (): {
     navigate(AppPath.Home, { replace: isSettingsDrawer });
   };
 
-  const isOnInboxPage = isInboxPath(pathname, inboxRecordRouteObjectNames);
+  const isOnInboxPage = isInboxPath({
+    pathname: pathname,
+    inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+  });
   const inboxAttention: InboxChatAttention | null =
     unreadOpenThreadCount > 0 && !isOnInboxPage ? 'unread' : null;
 

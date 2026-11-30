@@ -24,7 +24,10 @@ export const getNavigationDrawerHomeDestination = ({
   const [pathname] = memorizedUrl.split('?');
 
   return isSettingsPath(pathname) ||
-    isAiModePath(pathname, inboxRecordRouteObjectNames)
+    isAiModePath({
+      pathname: pathname,
+      inboxRecordRouteObjectNames: inboxRecordRouteObjectNames,
+    })
     ? defaultHomePagePath
     : memorizedUrl;
 };
