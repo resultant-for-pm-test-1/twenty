@@ -29,9 +29,11 @@ export const getInboxViewChannelId = ({
 
   const channelIds: unknown = JSON.parse(channelViewFilter.value);
 
-  return Array.isArray(channelIds) &&
-    channelIds.length === 1 &&
-    isNonEmptyString(channelIds[0])
-    ? channelIds[0]
-    : null;
+  if (!Array.isArray(channelIds) || channelIds.length !== 1) {
+    return null;
+  }
+
+  const [channelId] = channelIds;
+
+  return isNonEmptyString(channelId) ? channelId : null;
 };
