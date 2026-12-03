@@ -52,7 +52,7 @@ describe('filterBySearchQuery', () => {
       getSearchableValues: (user) => [user.firstName, user.lastName],
     });
 
-    expect(result).toEqual([]);
+    expect(result).toEqual(users);
   });
 
   it('should handle partial matches', () => {
@@ -123,5 +123,42 @@ describe('filterBySearchQuery', () => {
     });
 
     expect(result).toEqual([users[0]]);
+  });
+
+  const searchByFirstName = (items: { firstName: string }[], query: string) =>
+    filterBySearchQuery({
+      items,
+      searchQuery: query,
+      getSearchableValues: (item) => [item.firstName],
+    });
+
+  it('TD-1: ignores leading and trailing spaces in the query', () => {
+    const expected = searchByFirstName(users, 'john');
+
+    expect(expected).toEqual([users[0]]);
+    expect(searchByFirstName(users, 'john ')).toEqual(expected);
+    expect(searchByFirstName(users, '  john')).toEqual(expected);
+    expect(searchByFirstName(users, '  john  ')).toEqual(expected);
+
+    const people = [{ firstName: 'John Doe' }, { firstName: 'John  Doe' }];
+
+    expect(searchByFirstName(people, ' John Doe ')).toEqual([people[0]]);
+  });
+
+  it('TD-2: returns every item for a spaces-only query and for the emptied field', () => {
+    expect(searchByFirstName(users, '   ')).toEqual(users);
+    expect(searchByFirstName(users, '')).toEqual(users);
+  });
+
+  it('TD-3: keeps inner spaces so only the single-space value matches', () => {
+    const people = [{ firstName: 'John Doe' }, { firstName: 'John  Doe' }];
+
+    expect(searchByFirstName(people, 'John Doe')).toEqual([people[0]]);
+  });
+
+  it('TD-4: keeps accent and case matching', () => {
+    expect(searchByFirstName(users, 'JOHN')).toEqual([users[0]]);
+    expect(searchByFirstName(users, 'jose')).toEqual([users[2]]);
+    expect(searchByFirstName(users, 'FRANCOIS')).toEqual([users[3]]);
   });
 });
