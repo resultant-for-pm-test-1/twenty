@@ -13,11 +13,13 @@ export const filterBySearchQuery = <T>({
   searchQuery,
   getSearchableValues,
 }: FilterBySearchQueryParams<T>): T[] => {
-  if (!isNonEmptyString(searchQuery)) {
+  const trimmedQuery = searchQuery.trim();
+
+  if (!isNonEmptyString(trimmedQuery)) {
     return items;
   }
 
-  const normalizedQuery = normalizeSearchText(searchQuery);
+  const normalizedQuery = normalizeSearchText(trimmedQuery);
 
   return items.filter((item) => {
     const searchableValues = getSearchableValues(item);
