@@ -8,5 +8,5 @@ export const isWorkDomain = (domain: string): boolean => {
     NEWLINE_SEPARATED_EMAIL_PROVIDER_DOMAINS.split('\n'),
   );
 
-  return !emailProviderDomains.has(domain);
+  return !emailProviderDomains.has(domain.toLowerCase());
 };
